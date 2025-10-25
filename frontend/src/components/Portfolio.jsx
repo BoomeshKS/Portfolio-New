@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { profile, projects, nav } from "../mock";
+import { profile, projects, nav, experience } from "../mock";
 import "../portfolio.css";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
-import { Github, Linkedin, Mail, Phone, ArrowRight, MessageCircleMore, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, ArrowRight, MessageCircleMore, ExternalLink, Briefcase, Calendar, MapPin } from "lucide-react";
 
 const THEMES = [
   { id: "theme-ivory", label: "Ivory & Gold", className: "theme-ivory" },
@@ -59,7 +59,7 @@ function Header({ onNavClick, theme, setTheme }) {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <a href={`mailto:${profile.contacts.email}?subject=${profile.contacts.mail.subject}&body=${profile.contacts.mail.body}`}>
+          <a href={`mailto:${profile.contacts.email}?subject=${encodeURIComponent(profile.contacts.mail.subject)}&body=${profile.contacts.mail.body}`}>
             <Button className="btn-brand" aria-label="Email me">
               <Mail size={18} className="mr-2"/> Contact
             </Button>
@@ -125,7 +125,7 @@ function Hero() {
             <h3 className="text-xl font-semibold display-font">{profile.name}</h3>
             <p className="opacity-70 mt-1">{profile.location}</p>
             <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
-              <a className="btn-ghost text-left" href={`mailto:${profile.contacts.email}?subject=${profile.contacts.mail.subject}&body=${profile.contacts.mail.body}`}>Email</a>
+              <a className="btn-ghost text-left" href={`mailto:${profile.contacts.email}?subject=${encodeURIComponent(profile.contacts.mail.subject)}&body=${profile.contacts.mail.body}`}>Email</a>
               <a className="btn-ghost text-left" href={`tel:${profile.contacts.phone}`}>Call</a>
               <a className="btn-ghost text-left" href={profile.contacts.github} target="_blank" rel="noreferrer">GitHub</a>
               <a className="btn-ghost text-left" href={profile.contacts.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -148,6 +148,40 @@ function About() {
             <div key={t} className="card p-5 reveal">
               <h3 className="font-semibold display-font">{t}</h3>
               <p className="text-sm opacity-80 mt-2">{i===0?"React, accessibility-first UIs, micro-interactions, and performance optimization.":i===1?"Django/DRF, Node/Express, database design, caching strategies.":"CI/CD, containerization, testing pipelines, code quality."}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="section">
+      <div className="container-xx">
+        <h2 className="section-title reveal">Experience</h2>
+        <p className="section-sub reveal">Selected roles and impact highlights sourced from my résumé.</p>
+        <div className="timeline">
+          {experience.map((e, idx) => (
+            <div key={e.id} className="timeline-item mb-5 reveal">
+              <span className="timeline-bullet" aria-hidden="true"></span>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="display-font text-lg flex items-center gap-2">
+                    <Briefcase size={16}/> {e.role} • <span className="opacity-90">{e.company}</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-sm opacity-80 flex items-center gap-4">
+                    <span className="flex items-center gap-1"><Calendar size={14}/> {e.start} – {e.end}</span>
+                    <span className="flex items-center gap-1"><MapPin size={14}/> {e.location}</span>
+                  </div>
+                  <ul className="mt-3 text-sm list-disc pl-5 space-y-1">
+                    {e.bullets.slice(0,5).map((b, i) => <li key={i}>{b}</li>)}
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           ))}
         </div>
@@ -192,8 +226,8 @@ function Contact() {
     <section id="contact" className="section section-muted">
       <div className="container-xx">
         <h2 className="section-title reveal">Contact</h2>
-        <p className="section-sub reveal">Quick links to reach me. WhatsApp button floats on mobile.</p>
-        <div className="grid md:grid-cols-4 gap-4">
+        <p className="section-sub reveal">Quick links to reach me. WhatsApp button floats on mobile too.</p>
+        <div className="grid md:grid-cols-5 gap-4">
           <a className="card p-5 reveal" href={mail} aria-label="Email with prefilled subject and body">
             <div className="flex items-center gap-2"><Mail size={18}/><span>Email</span></div>
             <p className="text-sm opacity-70 mt-1">{profile.contacts.email}</p>
@@ -209,6 +243,10 @@ function Contact() {
           <a className="card p-5 reveal" href={profile.contacts.github} target="_blank" rel="noreferrer" aria-label="Open GitHub">
             <div className="flex items-center gap-2"><Github size={18}/><span>GitHub</span></div>
             <p className="text-sm opacity-70 mt-1 truncate">{profile.contacts.github}</p>
+          </a>
+          <a className="card p-5 reveal" href={wa} aria-label="Chat on WhatsApp with prefilled text">
+            <div className="flex items-center gap-2"><MessageCircleMore size={18}/><span>WhatsApp</span></div>
+            <p className="text-sm opacity-70 mt-1 truncate">Prefilled: "{profile.contacts.whatsapp.message}"</p>
           </a>
         </div>
       </div>
@@ -241,6 +279,7 @@ export default function Portfolio() {
       <main>
         <Hero/>
         <About/>
+        <Experience/>
         <Projects/>
         <Contact/>
       </main>

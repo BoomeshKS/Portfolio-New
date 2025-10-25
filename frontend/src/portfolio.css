@@ -105,6 +105,12 @@ h1, h2, h3, .display-font { font-family: 'Lora', serif; }
 /* Project tags */
 .tag { background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.06); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
 
+/* Timeline */
+.timeline { position: relative; }
+.timeline:before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,0.08); }
+.timeline-item { position: relative; padding-left: 44px; }
+.timeline-bullet { position: absolute; width: 10px; height: 10px; left: 10px; top: 20px; border-radius: 999px; background: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent); }
+
 /* Footer */
 .footer { padding: 40px 0; color: rgba(0,0,0,0.6); }
 

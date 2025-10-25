@@ -8,12 +8,12 @@ export const profile = {
   contacts: {
     email: "boomeshks@gmail.com",
     phone: "+91 7305235735",
-    linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
+    linkedin: "https://www.linkedin.com/", // TODO: replace with actual profile
+    github: "https://github.com/", // TODO: replace with actual profile
     website: null,
     whatsapp: {
       number: "917305235735", // E.164 without + for wa.me links
-      message: "Hi Boomeshwara, I saw your portfolio and would like to connect!",
+      message: "Hi Boomeshwara, I saw your portfolio and would like to connect about an opportunity.",
     },
     mail: {
       subject: "Opportunity to connect",
@@ -21,6 +21,39 @@ export const profile = {
     },
   },
 };
+
+export const experience = [
+  {
+    id: "e2",
+    role: "Full Stack Developer",
+    company: "Altruisty",
+    location: "Remote",
+    start: "Oct 2024",
+    end: "Present",
+    bullets: [
+      "Build and maintain production web apps using Django and React, serving 1000+ active users.",
+      "Delivered client portal with auth, RBAC and third‑party integrations; improved engagement by 40%.",
+      "Reengineered data flow architecture, improving API response times by ~25%.",
+      "Launched full‑stack apps with SSL + domain setup on GoDaddy/Hostinger (99.9% uptime).",
+      "Led stand‑ups and sprint planning to streamline workflows and increase team efficiency (~15%).",
+    ],
+  },
+  {
+    id: "e1",
+    role: "MERN Stack Developer",
+    company: "Null Class",
+    location: "Krishnagiri, Tamil Nadu",
+    start: "Mar 2024",
+    end: "Jul 2024",
+    bullets: [
+      "Built React apps with modular components; modernized build, reducing delivery time by ~25%.",
+      "Implemented code splitting and lazy loading, improving load times by ~35%.",
+      "Optimized MongoDB queries and indexes; 30% faster data retrieval across modules.",
+      "Mentored junior devs via code reviews; boosted team productivity by ~15%.",
+      "Established coding standards; ~20% reduction in production bugs.",
+    ],
+  },
+];
 
 export const projects = [
   {
@@ -52,6 +85,7 @@ export const projects = [
 export const nav = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
